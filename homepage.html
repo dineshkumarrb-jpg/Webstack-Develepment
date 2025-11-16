@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Homepage</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            width: 300px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 8px;
+            background: blue;
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Welcome to Online Marketplace</h2>
+    <p>You are now logged in!</p>
+
+    <button onclick="window.location.href='addproduct.html'">Add Product</button>
+    <button onclick="window.location.href='browse.html'">Browse / Buy Products</button>
+
+    <button onclick="openAllChats()">Interaction</button>
+
+    <button onclick="window.location.href='wishlist.html'">Wishlist</button>
+    <button onclick="window.location.href='history.html'">Order History</button>
+	<button onclick="window.location.href='admil.html'">Admin</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    function openAllChats() {
+        localStorage.removeItem("selectedProduct"); // very important
+        window.location.href = "interaction.html";
+    }
+
+    function logout() {
+        alert("You have been logged out!");
+        window.location.href = "login_signup.html";
+    }
+</script>
+
+</body>
+</html>

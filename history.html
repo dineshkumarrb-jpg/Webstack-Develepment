@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order History</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f2f2f2;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .order {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 6px solid blue;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Your Order History</h2>
+
+<div id="ordersList"></div>
+
+<br>
+<a href="homepage.html">⬅ Back to Homepage</a>
+
+<script>
+    function loadOrders() {
+        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+        let box = document.getElementById("ordersList");
+
+        if (orders.length === 0) {
+            box.innerHTML = `<div class='empty'>No orders found.</div>`;
+            return;
+        }
+
+        orders.forEach(o => {
+            let div = document.createElement("div");
+            div.className = "order";
+
+            div.innerHTML = `
+                <b>${o.pname}</b><br>
+                Price: ₹${o.price}<br>
+                Date: ${o.date}<br>
+                Status: <span style="color:green">${o.status}</span>
+            `;
+
+            box.appendChild(div);
+        });
+    }
+
+    loadOrders();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wishlist</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .item {
+            border: 1px solid #444;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        button { padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+<h2>Your Wishlist</h2>
+
+<div id="wishlistBox"></div>
+
+<script>
+    function loadWishlist() {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+        let box = document.getElementById("wishlistBox");
+
+        box.innerHTML = "";
+
+        wishlist.forEach((item, index) => {
+            let div = document.createElement("div");
+            div.className = "item";
+            div.innerHTML = `
+                <h3>${item.name}</h3>
+                <p>Price: ₹${item.price}</p>
+                <button onclick="removeItem(${index})">Remove</button>
+            `;
+            box.appendChild(div);
+        });
+
+        if (wishlist.length === 0) {
+            box.innerHTML = "<p>No items saved.</p>";
+        }
+    }
+
+    function removeItem(i) {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+        wishlist.splice(i, 1);
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        loadWishlist();
+    }
+
+    loadWishlist();
+</script>
+
+<br>
+<a href="homepage.html">⬅ Back to Homepage</a>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browse Products</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            width: 320px;
+            margin: auto;
+        }
+        .product {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            background: #fff;
+        }
+        .btn {
+            width: 100%;
+            padding: 8px;
+            background: green;
+            color: white;
+            border: none;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+        .back { background: blue; }
+        .wish { background: orange; }
+        .chat { background: purple; }
+        .buy { background: darkred; }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Browse Products</h2>
+    <div id="productList"></div>
+
+    <button class="btn back" onclick="goBack()">Back to Homepage</button>
+</div>
+
+<script>
+
+    
+    let defaultProducts = [
+        { pname: "Smartphone", pprice: "12000", pdesc: "4GB RAM, 64GB Storage" },
+        { pname: "Headphones", pprice: "799", pdesc: "Wireless Bluetooth" },
+        { pname: "Backpack", pprice: "499", pdesc: "Waterproof bag" }
+    ];
+
+    
+    let newProduct = localStorage.getItem("lastProduct");
+    if (newProduct) {
+        defaultProducts.push(JSON.parse(newProduct));
+    }
+
+    
+    function showProducts() {
+        let list = document.getElementById("productList");
+        list.innerHTML = "";
+
+        defaultProducts.forEach(function(p) {
+
+            let box = `
+                <div class="product">
+                    <h3>${p.pname}</h3>
+                    <p>Price: ₹${p.pprice}</p>
+                    <p>${p.pdesc}</p>
+
+                    <button class="btn chat" onclick='openChat(${JSON.stringify(p)})'>
+                        Message Seller
+                    </button>
+
+                    <button class="btn buy" onclick='buyProduct(${JSON.stringify(p)})'>
+                        Buy Now
+                    </button>
+
+                    <button class="btn wish" onclick="addWishlist('${p.pname}', '${p.pprice}')">
+                        Add to Wishlist
+                    </button>
+                </div>
+            `;
+
+            list.innerHTML += box;
+        });
+    }
+
+    showProducts();
+
+    
+    function openChat(productObj) {
+        localStorage.setItem("selectedProduct", JSON.stringify(productObj));
+        window.location.href = "interaction.html";
+    }
+
+    
+    function addWishlist(name, price) {
+        let wishlist = JSON.parse(localStorage.getItem("wishlist")) || [];
+        wishlist.push({ name, price });
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        alert("Added to Wishlist!");
+    }
+
+    
+    function buyProduct(product) {
+        let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+        let newOrder = {
+            pname: product.pname,
+            price: product.pprice,
+            date: new Date().toLocaleString(),
+            status: "Delivered"
+        };
+
+        orders.push(newOrder);
+        localStorage.setItem("orders", JSON.stringify(orders));
+
+        alert("Order placed successfully!");
+    }
+
+    function goBack() {
+        window.location.href = "homepage.html";
+    }
+
+</script>
+
+</body>
+</html>

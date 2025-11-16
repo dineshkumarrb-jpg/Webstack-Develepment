@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Buyer & Seller Interaction</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+        #chatBox {
+            width: 100%;
+            min-height: 250px;
+            border: 1px solid #333;
+            padding: 10px;
+            overflow-y: auto;
+            background: #f1f1f1;
+        }
+        #message {
+            width: 80%;
+            padding: 8px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        .msg {
+            background: white;
+            padding: 5px;
+            border-radius: 5px;
+            margin-bottom: 6px;
+        }
+        .productTitle {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .productGroup {
+            background: #ddd;
+            padding: 8px;
+            margin-top: 12px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Buyer & Seller Interaction</h2>
+
+<div class="productTitle" id="productNameBox"></div>
+
+<div id="chatBox"></div><br>
+
+<div id="inputArea">
+    <input type="text" id="message" placeholder="Type your message…">
+    <button onclick="sendMsg()">Send</button>
+</div>
+
+<br>
+<a href="homepage.html">⬅ Back to Homepage</a>
+
+<script>
+
+    let selectedProduct = localStorage.getItem("selectedProduct");
+    selectedProduct = selectedProduct ? JSON.parse(selectedProduct) : null;
+
+   
+    if (selectedProduct) {
+        document.getElementById("productNameBox").innerHTML =
+            `Product: <b>${selectedProduct.pname}</b> (₹${selectedProduct.pprice})`;
+    } else {
+        document.getElementById("productNameBox").innerHTML =
+            `All Chats (Grouped By Product)`;
+    }
+
+    
+    function loadChat() {
+        let chatBox = document.getElementById("chatBox");
+        chatBox.innerHTML = "";
+
+        if (selectedProduct) {
+            
+            let chat = JSON.parse(localStorage.getItem("chat_" + selectedProduct.pname)) || [];
+            chat.forEach(msg => {
+                let m = document.createElement("div");
+                m.className = "msg";
+                m.textContent = msg;
+                chatBox.appendChild(m);
+            });
+        } else {
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                let key = localStorage.key(i);
+
+                if (key.startsWith("chat_")) {
+                    let productName = key.replace("chat_", "");
+                    let chat = JSON.parse(localStorage.getItem(key)) || [];
+
+                    let group = document.createElement("div");
+                    group.className = "productGroup";
+                    group.innerHTML = `<b>${productName}</b>`;
+
+                    chat.forEach(msg => {
+                        let m = document.createElement("div");
+                        m.className = "msg";
+                        m.textContent = msg;
+                        group.appendChild(m);
+                    });
+
+                    chatBox.appendChild(group);
+                }
+            }
+
+            
+            document.getElementById("inputArea").style.display = "none";
+        }
+    }
+
+    
+    function sendMsg() {
+        let msg = document.getElementById("message").value.trim();
+        if (msg === "") return;
+
+        let chatKey = "chat_" + selectedProduct.pname;
+        let chat = JSON.parse(localStorage.getItem(chatKey)) || [];
+
+        chat.push("You: " + msg);
+        localStorage.setItem(chatKey, JSON.stringify(chat));
+
+        document.getElementById("message").value = "";
+        loadChat();
+    }
+
+    loadChat();
+
+</script>
+
+</body>
+</html>

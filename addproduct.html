@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Product</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        .box {
+            width: 300px;
+            background: white;
+            margin: auto;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        button {
+            width: 100%;
+            padding: 8px;
+            background: green;
+            color: white;
+            border: none;
+        }
+        .back {
+            margin-top: 10px;
+            background: blue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Add Product</h2>
+
+    <input type="text" id="pname" placeholder="Product Name">
+    <input type="text" id="pprice" placeholder="Product Price">
+    <input type="text" id="pdesc" placeholder="Short Description">
+
+    <button onclick="saveProduct()">Save Product</button>
+    <button class="back" onclick="goBack()">Back to Homepage</button>
+</div>
+
+<script>
+    function saveProduct() {
+        let name = document.getElementById("pname").value;
+        let price = document.getElementById("pprice").value;
+        let desc = document.getElementById("pdesc").value;
+
+        if (name == "" || price == "" || desc == "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let product = {
+            pname: name,
+            pprice: price,
+            pdesc: desc
+        };
+
+        localStorage.setItem("lastProduct", JSON.stringify(product));
+
+        alert("Product added successfully!");
+        
+        document.getElementById("pname").value = "";
+        document.getElementById("pprice").value = "";
+        document.getElementById("pdesc").value = "";
+    }
+
+    function goBack() {
+        window.location.href = "homepage.html";
+    }
+</script>
+
+</body>
+</html>
